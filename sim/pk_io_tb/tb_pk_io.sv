@@ -47,6 +47,7 @@ module tb_pk_io;
 	wire [31:0] joystick_0, joystick_1;
 	wire        core_reset_btn;
 	wire [1:0]  audio_vol;
+	wire [1:0]  tate_mode;
 	wire [7:0]  board_flags;
 	wire        vertical;
 	wire [63:0] dip_sw, dip_eff;
@@ -74,6 +75,7 @@ module tb_pk_io;
 		.joystick_1(joystick_1),
 		.core_reset_btn(core_reset_btn),
 		.audio_vol(audio_vol),
+		.tate_mode(tate_mode),
 		.board_flags(board_flags),
 		.vertical(vertical),
 		.dip_sw(dip_sw),
@@ -340,6 +342,74 @@ module tb_pk_io;
 			$display("FAIL: fifo_ovf asserted (bridge FIFO overflowed)");
 			errors = errors + 1;
 		end
+
+		// ---- (e) TATE mode & pad mapping (vertical == 1) -----------
+		// Helper: write interact register on clk_74a
+		// Normal mode (tate_mode == 0)
+		if (tate_mode === 2'd0) $display("PASS: tate_mode default == 0");
+		else begin
+			$display("FAIL: tate_mode default == %0d, expected 0", tate_mode);
+			errors = errors + 1;
+		end
+		cont1_key = 32'h0000_0001; // APF Up
+		repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b1000) begin $display("FAIL: Normal Up -> %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0100; // APF L1
+		repeat (4) @(posedge clk_sys);
+		if (joystick_0[9:4] !== 6'b010000) begin $display("FAIL: Normal L1 -> %b", joystick_0[9:4]); errors = errors + 1; end
+
+		// Set TATE CW (1) via interact 0xF000000C
+		@(negedge clk_74a);
+		bridge_addr    = 32'hF000_000C;
+		bridge_wr_data = 32'h0000_0001;
+		bridge_wr      = 1'b1;
+		@(negedge clk_74a);
+		bridge_wr      = 1'b0;
+		repeat (6) @(posedge clk_sys);
+		if (tate_mode !== 2'd1) begin $display("FAIL: tate_mode CW == %0d", tate_mode); errors = errors + 1; end
+
+		// TATE CW D-Pad: Left->Up, Right->Down, Down->Left, Up->Right
+		cont1_key = 32'h0000_0004; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b1000) begin $display("FAIL: CW Left->Up got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0008; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0100) begin $display("FAIL: CW Right->Down got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0002; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0010) begin $display("FAIL: CW Down->Left got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0001; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0001) begin $display("FAIL: CW Up->Right got %b", joystick_0[3:0]); errors = errors + 1; end
+
+		// TATE CW Triggers: L1->Shot(B1), R1->Bomb(B2), Y->B1, B->B2; P2 unchanged
+		cont1_key = 32'h0000_0100; cont2_key = 32'h0000_0001; repeat (4) @(posedge clk_sys);
+		if (joystick_0[9:4] !== 6'b000001) begin $display("FAIL: CW L1->Shot got %b", joystick_0[9:4]); errors = errors + 1; end
+		if (joystick_1[3:0] !== 4'b1000)   begin $display("FAIL: CW P2 rotated got %b", joystick_1[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0200; repeat (4) @(posedge clk_sys);
+		if (joystick_0[9:4] !== 6'b000010) begin $display("FAIL: CW R1->Bomb got %b", joystick_0[9:4]); errors = errors + 1; end
+		cont1_key = 32'h0000_00A0; repeat (4) @(posedge clk_sys); // Y + B
+		if (joystick_0[9:4] !== 6'b000011) begin $display("FAIL: CW Y+B got %b", joystick_0[9:4]); errors = errors + 1; end
+
+		// Set TATE CCW (2) via interact 0xF000000C
+		@(negedge clk_74a);
+		bridge_addr    = 32'hF000_000C;
+		bridge_wr_data = 32'h0000_0002;
+		bridge_wr      = 1'b1;
+		@(negedge clk_74a);
+		bridge_wr      = 1'b0;
+		repeat (6) @(posedge clk_sys);
+		if (tate_mode !== 2'd2) begin $display("FAIL: tate_mode CCW == %0d", tate_mode); errors = errors + 1; end
+
+		// TATE CCW D-Pad: Right->Up, Left->Down, Up->Left, Down->Right
+		cont1_key = 32'h0000_0008; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b1000) begin $display("FAIL: CCW Right->Up got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0004; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0100) begin $display("FAIL: CCW Left->Down got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0001; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0010) begin $display("FAIL: CCW Up->Left got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0002; repeat (4) @(posedge clk_sys);
+		if (joystick_0[3:0] !== 4'b0001) begin $display("FAIL: CCW Down->Right got %b", joystick_0[3:0]); errors = errors + 1; end
+		cont1_key = 32'h0000_0300; repeat (4) @(posedge clk_sys); // L1 + R1
+		if (joystick_0[9:4] !== 6'b000011) begin $display("FAIL: CCW L1+R1 got %b", joystick_0[9:4]); errors = errors + 1; end
+
+		if (errors == 0) $display("PASS: TATE mode CW/CCW D-Pad and L/R trigger remapping");
 
 		if (errors == 0) $display("ALL PASS");
 		else             $display("TESTS FAILED");

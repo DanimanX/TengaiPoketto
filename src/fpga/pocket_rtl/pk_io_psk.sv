@@ -40,6 +40,7 @@ module pk_io_psk #(
 	output reg  [31:0] joystick_1 = 32'd0,
 	output reg         core_reset_btn = 1'b0,
 	output reg  [1:0]  audio_vol = 2'd1,
+	output reg  [1:0]  tate_mode = 2'd0,       // 0 = Normal, 1 = TATE CW (rot 180), 2 = TATE CCW (rot 0)
 	output reg  [1:0]  sdram_cap_sel = 2'd0,   // SDRAM read capture point
 	output reg         dbg_overlay = 1'b0,     // debug tracer overlay (menu)
 	output reg  [1:0]  dbg_src = 2'd0,         // tracer mode: [0] ring, [1] freeze on trigger
@@ -74,6 +75,7 @@ module pk_io_psk #(
 	reg [2:0] lives_74     = 3'd0;   // 0 = default, 1..4 lives
 	reg [1:0] demo_74      = 2'd0;   // 0 = default, 1 = off, 2 = on
 	reg [1:0] vol_74       = 2'd1;
+	reg [1:0] tate_74      = 2'd0;
 	reg [1:0] sdcap_74     = 2'd0;
 	reg       dbgovl_74    = 1'b0;
 	reg [1:0] dbgsrc_74    = 2'd0;
@@ -91,6 +93,7 @@ module pk_io_psk #(
 				INTERACT_BASE + 32'h00: if (wv[0]) reset_tog_74 <= ~reset_tog_74;
 				INTERACT_BASE + 32'h04: service_74 <= wv[0];
 				INTERACT_BASE + 32'h08: vol_74     <= wv[1:0];
+				INTERACT_BASE + 32'h0C: tate_74    <= wv[1:0];
 				INTERACT_BASE + 32'h10: diff_74    <= wv[2:0];
 				INTERACT_BASE + 32'h14: lives_74   <= wv[2:0];
 				INTERACT_BASE + 32'h18: demo_74    <= wv[1:0];
@@ -115,6 +118,7 @@ module pk_io_psk #(
 		lives_s  <= lives_74;
 		demo_s   <= demo_74;
 		audio_vol <= vol_74;
+		tate_mode <= tate_74;
 		sdram_cap_sel <= sdcap_74;
 		dbg_overlay <= dbgovl_74;   // quasi-static; the tracer only needs a level change
 		dbg_src     <= dbgsrc_74;
@@ -316,30 +320,56 @@ module pk_io_psk #(
 	//    APF: [0]up [1]down [2]left [3]right [4]a [5]b [6]x [7]y
 	//         [8]l1 [9]r1 [10]l2 [11]r2 [14]select [15]start
 	// ---------------------------------------------------------------------
-	function automatic [31:0] map_pad(input [31:0] k, input svc);
+	function automatic [31:0] map_pad(input [31:0] k, input svc, input [1:0] tate);
 		map_pad = 32'd0;
-		map_pad[0]  = k[3];
-		map_pad[1]  = k[2];
-		map_pad[2]  = k[1];
-		map_pad[3]  = k[0];
-		map_pad[4]  = k[7];          // Y  -> Button 1 (shot)
-		map_pad[5]  = k[5];          // B  -> Button 2 (bomb)
-		map_pad[6]  = k[4];          // A  -> Button 3
-		map_pad[7]  = k[6];          // X  -> Button 4
-		map_pad[8]  = k[8];          // L  -> Button 5
-		map_pad[9]  = k[9];          // R  -> Button 6
+		case (tate)
+			2'd1: begin                  // TATE CW (Pocket rotated 90 deg clockwise)
+				map_pad[0] = k[0];       // Game Right <- APF Up
+				map_pad[1] = k[1];       // Game Left  <- APF Down
+				map_pad[2] = k[3];       // Game Down  <- APF Right
+				map_pad[3] = k[2];       // Game Up    <- APF Left
+			end
+			2'd2: begin                  // TATE CCW (Pocket rotated 90 deg counter-clockwise)
+				map_pad[0] = k[1];       // Game Right <- APF Down
+				map_pad[1] = k[0];       // Game Left  <- APF Up
+				map_pad[2] = k[2];       // Game Down  <- APF Left
+				map_pad[3] = k[3];       // Game Up    <- APF Right
+			end
+			default: begin               // Normal (Yoko)
+				map_pad[0] = k[3];       // Game Right <- APF Right
+				map_pad[1] = k[2];       // Game Left  <- APF Left
+				map_pad[2] = k[1];       // Game Down  <- APF Down
+				map_pad[3] = k[0];       // Game Up    <- APF Up
+			end
+		endcase
+		if (tate != 2'd0) begin
+			map_pad[4] = k[7] | k[8];    // Y or L -> Button 1 (shot)
+			map_pad[5] = k[5] | k[9];    // B or R -> Button 2 (bomb)
+			map_pad[6] = k[4];           // A      -> Button 3
+			map_pad[7] = k[6];           // X      -> Button 4
+			map_pad[8] = 1'b0;           // L reassigned to Button 1
+			map_pad[9] = 1'b0;           // R reassigned to Button 2
+		end else begin
+			map_pad[4] = k[7];           // Y  -> Button 1 (shot)
+			map_pad[5] = k[5];           // B  -> Button 2 (bomb)
+			map_pad[6] = k[4];           // A  -> Button 3
+			map_pad[7] = k[6];           // X  -> Button 4
+			map_pad[8] = k[8];           // L  -> Button 5
+			map_pad[9] = k[9];           // R  -> Button 6
+		end
 		map_pad[10] = k[15] & ~k[14];
 		map_pad[11] = k[14] & ~k[15];
 		map_pad[12] = k[10] | svc;
 		map_pad[13] = k[11] | (k[15] & k[14]);
 	endfunction
 
+	wire [1:0] eff_tate = vertical ? tate_mode : 2'd0;
 	reg [31:0] k1_s = 32'd0, k2_s = 32'd0;
 	always @(posedge clk_sys) begin
 		k1_s <= cont1_key;           // slow buttons: one register is enough
 		k2_s <= cont2_key;
-		joystick_0 <= map_pad(k1_s, srv_sync[1]);
-		joystick_1 <= map_pad(k2_s, 1'b0);
+		joystick_0 <= map_pad(k1_s, srv_sync[1], eff_tate);
+		joystick_1 <= map_pad(k2_s, 1'b0, 2'd0);
 	end
 
 endmodule

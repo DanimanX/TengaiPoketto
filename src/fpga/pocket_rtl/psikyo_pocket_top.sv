@@ -93,6 +93,7 @@ module psikyo_pocket_top (
 	wire [31:0] joystick_0, joystick_1;
 	wire        core_reset_btn, fifo_ovf;
 	wire [1:0]  audio_vol;
+	wire [1:0]  tate_mode;
 	wire [1:0]  sdram_cap_sel;
 	wire        dbg_overlay, dbg_rearm;
 	wire [1:0]  dbg_src;
@@ -113,7 +114,7 @@ module psikyo_pocket_top (
 		.apf_dataslot_complete(apf_dataslot_complete),
 		.clk_sys(clk_sys), .pll_locked(pll_locked),
 		.joystick_0(joystick_0), .joystick_1(joystick_1),
-		.core_reset_btn(core_reset_btn), .audio_vol(audio_vol),
+		.core_reset_btn(core_reset_btn), .audio_vol(audio_vol), .tate_mode(tate_mode),
 		.sdram_cap_sel(sdram_cap_sel),
 		.dbg_overlay(dbg_overlay), .dbg_src(dbg_src), .dbg_rearm(dbg_rearm),
 		.board_flags(mod_board), .vertical(vertical), .dip_sw(dip_rom), .dip_eff(dip_sw),
@@ -267,7 +268,13 @@ module psikyo_pocket_top (
 	// ---------------------------------------------------------------------
 	// 6. Video -> APF
 	// ---------------------------------------------------------------------
-	// Vertical games use scaler slot 1 (rotation 270), from .rom byte 24.
+	// Vertical games use scaler slot 1 (rotation 270) in Normal mode,
+	// slot 2 (rotation 180) in TATE CW, or slot 0 (rotation 0) in TATE CCW.
+	// Horizontal games always use slot 0 (rotation 0).
+	wire [1:0] scaler_slot = !vertical           ? 2'd0 :
+	                         (tate_mode == 2'd1) ? 2'd2 :
+	                         (tate_mode == 2'd2) ? 2'd0 :
+	                                               2'd1;
 	reg [23:0] vid_rgb = 24'd0;
 	reg        vid_de = 1'b0, vid_hs = 1'b0, vid_vs = 1'b0;
 	reg        hsync_d = 1'b0, vsync_d = 1'b0;
@@ -359,7 +366,7 @@ module psikyo_pocket_top (
 		else if (~hblank & ~vblank)
 			vid_rgb <= {rgb[14:10], rgb[14:12], rgb[9:5], rgb[9:7], rgb[4:0], rgb[4:2]};
 		else
-			vid_rgb <= {11'd0, 10'(vertical ? 1 : 0), 3'd0};   // scaler slot word
+			vid_rgb <= {8'd0, 3'(scaler_slot), 10'd0, 3'd0};   // APF endline: [23:13]=slot, [12:3]=0, [2:0]=0 (Set Scaler Slot)
 	end
 	assign video_rgb  = vid_rgb;
 	assign video_de   = vid_de;

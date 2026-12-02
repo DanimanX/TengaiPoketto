@@ -84,6 +84,21 @@
                     { "name": "4x", "value": 2 }
                 ],
                 "defaultval": 1
+            },
+            {
+                "name": "TATE Mode",
+                "id": 6,
+                "type": "list",
+                "enabled": true,
+                "persist": true,
+                "writeonly": true,
+                "address": "0xF000000C",
+                "options": [
+                    { "name": "Off (Normal)", "value": 0 },
+                    { "name": "90 CW (Right)", "value": 1 },
+                    { "name": "90 CCW (Left)", "value": 2 }
+                ],
+                "defaultval": 0
             }
         ],
         "messages": null
