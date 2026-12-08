@@ -6,7 +6,11 @@
 
 Based on the [`Psikyo 68k openFPGA core by DanimanX`](https://github.com/DanimanX/TengaiPoketto), which is a port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
 
-This fork aims to bring to this core quality of life improvements, especially for shmups : clean inputs (control menu doesn't bug anymore), autofire for Button A (with adjustable frequency in the core menu), and a new core banner which is based on the cool one on his github.
+This fork aims to bring to this core quality of life improvements, especially for shmups :
+- clean inputs : control menu doesn't bug anymore
+- autofire for Button A, with adjustable frequency via the core menu
+- new core banner based on the original cool one (there seemed to be a problem with alpha on the original one)
+- changed plateform's category to "Arcade Multi" since the core launches multiple games
 
 Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
 
