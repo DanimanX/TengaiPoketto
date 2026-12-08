@@ -16,7 +16,7 @@ jobs:
         run: grep -h -A8 "Slack" src/fpga/output_files/*.sta.summary || true
       - uses: actions/upload-artifact@v6
         with:
-          name: TengaiPoketto-autofire
+          name: Tengai-PokettoQOLIM_Pocket_v1.0.1
           path: |
             release/sd_card
             src/fpga/output_files/*.summary
