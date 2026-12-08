@@ -15,11 +15,11 @@ This fork aims to bring to this core quality of life improvements, especially fo
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
 - re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
 - adapted inputs for Battle K-Road
+- changed icon and improved core description
 
 ## To do
 
 - change default controls for shmups (B = autofire / L trigger = bomb / R trigger = shot)
-- change icon and improve core description
 - implement new useful DIP switches
 
 Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
