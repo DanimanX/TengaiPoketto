@@ -14,6 +14,8 @@ This fork aims to bring to this core quality of life improvements, especially fo
 
 Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
 
+Coded with Claude.ai, I'm no dev at all ! Shout-out to DanimanX, Paul Priest, Tobias Gubener, Daniel Wallner, Jose Tejada and Sorgelig for their awesome work !
+
 > **Status: v1.0.1 — Tengai and Strikers 1945 verified on the Analogue Pocket, with TATE mode support for vertical games.** The build meets timing at 85.909 MHz in every corner and the Verilator suite (`sim/run_tests.sh`) passes.
 >
 > At power-up the core checks its own memories: a readback checksum of the 68020 program ROM in SDRAM and a self-test of the work RAM SRAM. If either fails, coloured bands appear at the top of the screen (decode a screenshot with `tools/decode_pocket_bist.py`); a healthy load shows only the game.
@@ -62,7 +64,7 @@ python3 tools/build_rom.py --all upstream/Arcade-Psikyo_MiSTer/releases /path/to
 
 ## License & Credits
 
-- Port developed by **DanimanX**.
+- Original port developed by **DanimanX**.
 - Original Psikyo MiSTer core by **Paul Priest** ([Arcade-Psikyo_MiSTer](https://github.com/ppriest/Arcade-Psikyo_MiSTer)), vendored under `upstream/`.
 - TG68K.C by **Tobias Gubener**, T80 by **Daniel Wallner**, jt10/jt49 by **Jose Tejada**, SDRAM controller by **Sorgelig**.
 - openFPGA APF framework by **Analogue**.
