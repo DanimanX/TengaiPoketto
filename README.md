@@ -1,4 +1,4 @@
-# TengaiPoketto
+# TengaiPoketto (with autofire, clean inputs and new banner)
 
 <p align="center">
   <img src="banner.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
