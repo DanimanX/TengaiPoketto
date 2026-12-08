@@ -1,0 +1,52 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "type": "default",
+                "mappings": [
+                    {
+                        "id": 4,
+                        "name": "Shot",
+                        "key": "pad_btn_y"
+                    },
+                    {
+                        "id": 5,
+                        "name": "Bomb",
+                        "key": "pad_btn_b"
+                    },
+                    {
+                        "id": 6,
+                        "name": "Autofire",
+                        "key": "pad_btn_a"
+                    },
+                    {
+                        "id": 7,
+                        "name": "Button 4",
+                        "key": "pad_btn_x"
+                    },
+                    {
+                        "id": 8,
+                        "name": "Button 5",
+                        "key": "pad_trig_l"
+                    },
+                    {
+                        "id": 9,
+                        "name": "Button 6",
+                        "key": "pad_trig_r"
+                    },
+                    {
+                        "id": 10,
+                        "name": "1P Start",
+                        "key": "pad_btn_start"
+                    },
+                    {
+                        "id": 11,
+                        "name": "Insert Coin",
+                        "key": "pad_btn_select"
+                    }
+                ]
+            }
+        ]
+    }
+}
