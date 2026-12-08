@@ -46,11 +46,16 @@ def main():
     names = {i: f"Button {i - 3}" for i in range(4, 10)}
     for m in cfg["input"]["controllers"][0]["mappings"]:
         m["name"] = names.get(m["id"], m["name"])
-    presets = os.path.join(sd, "Presets", CORE, "Input", "psikyo", CORE)
-    os.makedirs(presets, exist_ok=True)
-    for game in ("Battle K-Road", "Battle K-Road (Korea)"):
-        with open(os.path.join(presets, game + ".json"), "w") as f:
-            json.dump(cfg, f, indent=4)
+    # Found by name in any subfolder; the preset mirrors the game's folder.
+    assets = os.path.join(sd, "Assets")
+    presets = os.path.join(sd, "Presets", CORE, "Input")
+    for root, _, files in os.walk(os.path.join(assets, "psikyo", CORE)):
+        for name in files:
+            if name.startswith("Battle K-Road") and name.endswith(".json"):
+                dest = os.path.join(presets, os.path.relpath(root, assets))
+                os.makedirs(dest, exist_ok=True)
+                with open(os.path.join(dest, name), "w") as f:
+                    json.dump(cfg, f, indent=4)
 
     data = open(rbf, "rb").read().translate(REV)
     open(os.path.join(sd, "Cores", CORE, "bitstream.rbf_r"), "wb").write(data)
