@@ -390,6 +390,11 @@ module pk_io_psk #(
 			af_cnt <= af_cnt + 23'd1;
 	end
 
+	// Battle K-Road (fighting game) never gets autofire. It is the only
+	// horizontal game whose board flags are exactly 0x01.
+	wire battle_kroad = (board_flags == 8'h01) && !vertical;
+	wire af_en = (affreq_s != 2'd0) && !battle_kroad;
+
 	function automatic [31:0] autofire(input [31:0] pad, input en, input off);
 		autofire = pad;
 		if (en) begin
@@ -401,8 +406,8 @@ module pk_io_psk #(
 	always @(posedge clk_sys) begin
 		k1_s <= cont1_key;           // slow buttons: one register is enough
 		k2_s <= cont2_key;
-		joystick_0 <= autofire(map_pad(k1_s, srv_sync[1], eff_tate), affreq_s != 2'd0, af_off);
-		joystick_1 <= autofire(map_pad(k2_s, 1'b0, 2'd0), affreq_s != 2'd0, af_off);
+		joystick_0 <= autofire(map_pad(k1_s, srv_sync[1], eff_tate), af_en, af_off);
+		joystick_1 <= autofire(map_pad(k2_s, 1'b0, 2'd0), af_en, af_off);
 	end
 
 endmodule

@@ -41,6 +41,17 @@ def main():
     shutil.copytree(os.path.join(here, "qolim"), os.path.join(sd, "Cores", CORE),
                     dirs_exist_ok=True)
 
+    # Battle K-Road gets its own Controls menu, without the shmup labels.
+    cfg = json.load(open(os.path.join(here, "qolim", "input.json")))
+    names = {i: f"Button {i - 3}" for i in range(4, 10)}
+    for m in cfg["input"]["controllers"][0]["mappings"]:
+        m["name"] = names.get(m["id"], m["name"])
+    presets = os.path.join(sd, "Presets", CORE, "Input", "psikyo", CORE)
+    os.makedirs(presets, exist_ok=True)
+    for game in ("Battle K-Road", "Battle K-Road (Korea)"):
+        with open(os.path.join(presets, game + ".json"), "w") as f:
+            json.dump(cfg, f, indent=4)
+
     data = open(rbf, "rb").read().translate(REV)
     open(os.path.join(sd, "Cores", CORE, "bitstream.rbf_r"), "wb").write(data)
 
