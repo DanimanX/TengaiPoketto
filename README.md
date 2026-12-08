@@ -18,6 +18,7 @@ This fork aims to bring to this core quality of life improvements, especially fo
 
 - re-organise Assets folder with _alternatives\ folder (for a clearer vision)
 - adapt inputs for Battle K-Road
+- change default controls (B = autofire / L trigger = bomb / R trigger = shot)
 - change icon and improve core description
 - implement new useful DIP switches
 
