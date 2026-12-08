@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Compile with Quartus
         run: |
           docker run --rm -v "$PWD":/build -w /build/src/fpga raetro/quartus:21.1 \
@@ -14,7 +14,7 @@ jobs:
       - name: Timing report
         if: always()
         run: grep -h -A8 "Slack" src/fpga/output_files/*.sta.summary || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: TengaiPoketto-autofire
           path: |
