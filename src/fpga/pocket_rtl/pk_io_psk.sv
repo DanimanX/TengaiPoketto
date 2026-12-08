@@ -322,7 +322,7 @@ module pk_io_psk #(
 	//    APF: [0]up [1]down [2]left [3]right [4]a [5]b [6]x [7]y
 	//         [8]l1 [9]r1 [10]l2 [11]r2 [14]select [15]start
 	// ---------------------------------------------------------------------
-	function automatic [31:0] map_pad(input [31:0] k, input svc, input [1:0] tate);
+	function automatic [31:0] map_pad(input [31:0] k, input svc, input [1:0] tate, input fighter);
 		map_pad = 32'd0;
 		case (tate)
 			2'd1: begin                  // TATE CW (Pocket rotated 90 deg clockwise)
@@ -344,20 +344,17 @@ module pk_io_psk #(
 				map_pad[3] = k[0];       // Game Up    <- APF Up
 			end
 		endcase
-		if (tate != 2'd0) begin
-			map_pad[4] = k[7] | k[8];    // Y or L -> Button 1 (shot)
-			map_pad[5] = k[5] | k[9];    // B or R -> Button 2 (bomb)
-			map_pad[6] = k[4];           // A      -> Button 3
-			map_pad[7] = k[6];           // X      -> Button 4
-			map_pad[8] = 1'b0;           // L reassigned to Button 1
-			map_pad[9] = 1'b0;           // R reassigned to Button 2
-		end else begin
-			map_pad[4] = k[7];           // Y  -> Button 1 (shot)
-			map_pad[5] = k[5];           // B  -> Button 2 (bomb)
+		if (fighter) begin               // Battle K-Road: six buttons
+			map_pad[4] = k[7];           // Y  -> Button 1
+			map_pad[5] = k[5];           // B  -> Button 2
 			map_pad[6] = k[4];           // A  -> Button 3
 			map_pad[7] = k[6];           // X  -> Button 4
 			map_pad[8] = k[8];           // L  -> Button 5
 			map_pad[9] = k[9];           // R  -> Button 6
+		end else begin                   // shoot'em-ups: three buttons
+			map_pad[4] = k[9] | ((tate != 2'd0) & k[8]); // R (or L in TATE) -> Shot
+			map_pad[5] = k[4];           // A  -> Bomb
+			map_pad[6] = k[5];           // B  -> Autofire
 		end
 		map_pad[10] = k[15] & ~k[14];
 		map_pad[11] = k[14] & ~k[15];
@@ -365,11 +362,15 @@ module pk_io_psk #(
 		map_pad[13] = k[15] & k[14];        // Start + Select
 	endfunction
 
+	// Battle K-Road (fighting game) never gets autofire. It is the only
+	// horizontal game whose board flags are exactly 0x01.
+	wire battle_kroad = (board_flags == 8'h01) && !vertical;
+
 	wire [1:0] eff_tate = vertical ? tate_mode : 2'd0;
 	reg [31:0] k1_s = 32'd0, k2_s = 32'd0;
 
-	// Autofire: when a frequency is selected, Button 3 (APF A, bit 4) becomes
-	// a pulsed copy of Button 1 / Shot. When Off it stays a normal Button 3.
+	// Autofire: on the shoot'em-ups, Button 3 (APF B, bit 5) is
+	// a copy of Button 1 / Shot, pulsed unless the frequency is Off.
 	reg [1:0]  affreq_s = 2'd0;
 	reg [22:0] af_cnt = 23'd0;
 	reg        af_off = 1'b0;
@@ -377,7 +378,7 @@ module pk_io_psk #(
 	                      (affreq_s == 2'd2) ? 23'd2863633 :   // 15 Hz
 	                                           23'd1431817;    // 30 Hz
 	// the pulse train restarts on each press, so the first shot is immediate
-	wire af_held = k1_s[4] | k2_s[4];
+	wire af_held = k1_s[5] | k2_s[5];
 	always @(posedge clk_sys) begin
 		affreq_s <= affreq_74;       // quasi-static menu value
 		if (affreq_s == 2'd0 || !af_held) begin
@@ -390,10 +391,7 @@ module pk_io_psk #(
 			af_cnt <= af_cnt + 23'd1;
 	end
 
-	// Battle K-Road (fighting game) never gets autofire. It is the only
-	// horizontal game whose board flags are exactly 0x01.
-	wire battle_kroad = (board_flags == 8'h01) && !vertical;
-	wire af_en = (affreq_s != 2'd0) && !battle_kroad;
+	wire af_en = !battle_kroad;   // Off: af_off stays 0, plain held shot
 
 	function automatic [31:0] autofire(input [31:0] pad, input en, input off);
 		autofire = pad;
@@ -406,8 +404,8 @@ module pk_io_psk #(
 	always @(posedge clk_sys) begin
 		k1_s <= cont1_key;           // slow buttons: one register is enough
 		k2_s <= cont2_key;
-		joystick_0 <= autofire(map_pad(k1_s, srv_sync[1], eff_tate), af_en, af_off);
-		joystick_1 <= autofire(map_pad(k2_s, 1'b0, 2'd0), af_en, af_off);
+		joystick_0 <= autofire(map_pad(k1_s, srv_sync[1], eff_tate, battle_kroad), af_en, af_off);
+		joystick_1 <= autofire(map_pad(k2_s, 1'b0, 2'd0, battle_kroad), af_en, af_off);
 	end
 
 endmodule

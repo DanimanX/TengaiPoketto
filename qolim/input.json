@@ -8,32 +8,17 @@
                     {
                         "id": 4,
                         "name": "Shot",
-                        "key": "pad_btn_y"
+                        "key": "pad_trig_r"
                     },
                     {
                         "id": 5,
                         "name": "Bomb",
-                        "key": "pad_btn_b"
+                        "key": "pad_btn_a"
                     },
                     {
                         "id": 6,
                         "name": "Autofire",
-                        "key": "pad_btn_a"
-                    },
-                    {
-                        "id": 7,
-                        "name": "Button 4",
-                        "key": "pad_btn_x"
-                    },
-                    {
-                        "id": 8,
-                        "name": "Button 5",
-                        "key": "pad_trig_l"
-                    },
-                    {
-                        "id": 9,
-                        "name": "Button 6",
-                        "key": "pad_trig_r"
+                        "key": "pad_btn_b"
                     },
                     {
                         "id": 10,

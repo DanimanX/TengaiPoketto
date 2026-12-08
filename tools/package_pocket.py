@@ -51,8 +51,12 @@ def main():
         8: "Medium Kick",   # L
         9: "Heavy Kick",   # R
     }
-    for m in cfg["input"]["controllers"][0]["mappings"]:
-        m["name"] = names.get(m["id"], m["name"])
+    keys = {4: "pad_btn_y", 5: "pad_btn_b", 6: "pad_btn_a",
+            7: "pad_btn_x", 8: "pad_trig_l", 9: "pad_trig_r"}
+    pad = cfg["input"]["controllers"][0]
+    pad["mappings"] = (
+        [{"id": i, "name": names[i], "key": keys[i]} for i in keys]
+        + [m for m in pad["mappings"] if m["id"] >= 10])  # Start, Coin
     # Found by name in any subfolder; the preset mirrors the game's folder.
     assets = os.path.join(sd, "Assets")
     presets = os.path.join(sd, "Presets", CORE, "Input")
