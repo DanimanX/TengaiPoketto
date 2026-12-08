@@ -10,6 +10,11 @@ jobs:
           docker run --rm -v "$PWD":/build -w /build/src/fpga raetro/quartus:21.1 \
             quartus_sh --flow compile pocket_tengai.qpf
       - name: Package
+      - name: Convert images
+        run: |
+          pip install pillow
+          python3 tools/png2pocket.py docs/icon36.png --size icon --out qolim/icon.bin
+          python3 tools/png2pocket.py docs/platform_521x165.png --size banner --out apf/Platforms/_images/psikyo.bin
         run: sudo python3 tools/package_pocket.py
       - name: Timing report
         if: always()
@@ -17,6 +22,4 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: Tengai-PokettoQOLIM_Pocket_v1.0.1
-          path: |
-            release/sd_card
-            src/fpga/output_files/*.summary
+          path: release/sd_card
