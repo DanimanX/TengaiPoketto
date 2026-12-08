@@ -1,7 +1,7 @@
 # TengaiPoketto - Quality of Life Improvements Mod
 
 <p align="center">
-  <img src="docs\banner_bw.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
+  <img src="banner.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
 </p>
 
 Based on the [`Psikyo 68k openFPGA core by DanimanX v1.0.1`](https://github.com/DanimanX/TengaiPoketto), which is a port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
