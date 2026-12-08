@@ -11,7 +11,7 @@
                 "value": 1
             },
             {
-                "name": "Service / Test Mode",
+                "name": "Service",
                 "id": 1,
                 "type": "check",
                 "enabled": true,
@@ -100,13 +100,7 @@
                 ],
                 "defaultval": 0
             },
-            {"name": "Autofire Freq", "id": 20, "type": "list", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000030", "options": [{"name": "Off", "value": 0}, {"name": "10Hz", "value": 1}, {"name": "15Hz", "value": 2}, {"name": "30Hz", "value": 3}], "defaultval": 0},
-            {"name": "Autofire A", "id": 21, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000034", "value": 1, "value_off": 0, "defaultval": 0},
-            {"name": "Autofire B", "id": 22, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000038", "value": 1, "value_off": 0, "defaultval": 0},
-            {"name": "Autofire X", "id": 23, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF000003C", "value": 1, "value_off": 0, "defaultval": 0},
-            {"name": "Autofire Y", "id": 24, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000040", "value": 1, "value_off": 0, "defaultval": 0},
-            {"name": "Autofire L", "id": 25, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000044", "value": 1, "value_off": 0, "defaultval": 0},
-            {"name": "Autofire R", "id": 26, "type": "check", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000048", "value": 1, "value_off": 0, "defaultval": 0}
+            {"name": "Autofire Freq", "id": 20, "type": "list", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000030", "options": [{"name": "Off", "value": 0}, {"name": "10Hz", "value": 1}, {"name": "15Hz", "value": 2}, {"name": "30Hz", "value": 3}], "defaultval": 0}
         ],
         "messages": null
     }
