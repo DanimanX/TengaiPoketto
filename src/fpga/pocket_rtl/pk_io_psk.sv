@@ -82,7 +82,6 @@ module pk_io_psk #(
 	reg       rearm_74     = 1'b0;
 	reg       apf_reset_n_d = 1'b0;
 	reg [1:0] affreq_74    = 2'd0;   // 0 = off, 1 = 10 Hz, 2 = 15 Hz, 3 = 30 Hz
-	reg [5:0] afen_74      = 6'd0;   // A, B, X, Y, L, R
 
 	// list values arrive in either byte order (bridge_endian_little)
 	wire [7:0] wv = bridge_wr_data[7:0] | bridge_wr_data[31:24];
@@ -104,12 +103,6 @@ module pk_io_psk #(
 				INTERACT_BASE + 32'h24: dbgsrc_74  <= wv[1:0];
 				INTERACT_BASE + 32'h28: if (wv[0]) rearm_74 <= ~rearm_74;
 				INTERACT_BASE + 32'h30: affreq_74  <= wv[1:0];
-				INTERACT_BASE + 32'h34: afen_74[0] <= wv[0];
-				INTERACT_BASE + 32'h38: afen_74[1] <= wv[0];
-				INTERACT_BASE + 32'h3C: afen_74[2] <= wv[0];
-				INTERACT_BASE + 32'h40: afen_74[3] <= wv[0];
-				INTERACT_BASE + 32'h44: afen_74[4] <= wv[0];
-				INTERACT_BASE + 32'h48: afen_74[5] <= wv[0];
 				default: ;
 			endcase
 		end
@@ -368,25 +361,26 @@ module pk_io_psk #(
 		end
 		map_pad[10] = k[15] & ~k[14];
 		map_pad[11] = k[14] & ~k[15];
-		map_pad[12] = k[10] | svc;
-		map_pad[13] = k[11] | (k[15] & k[14]);
+		map_pad[12] = svc;                  // menu only
+		map_pad[13] = k[15] & k[14];        // Start + Select
 	endfunction
 
 	wire [1:0] eff_tate = vertical ? tate_mode : 2'd0;
 	reg [31:0] k1_s = 32'd0, k2_s = 32'd0;
 
-	// Autofire (player 1 and 2): a held button is released every other half period
+	// Autofire: when a frequency is selected, Button 3 (APF A, bit 4) becomes
+	// a pulsed copy of Button 1 / Shot. When Off it stays a normal Button 3.
 	reg [1:0]  affreq_s = 2'd0;
-	reg [5:0]  afen_s = 6'd0;
 	reg [22:0] af_cnt = 23'd0;
 	reg        af_off = 1'b0;
 	wire [22:0] af_half = (affreq_s == 2'd1) ? 23'd4295450 :   // 10 Hz at 85.909 MHz
 	                      (affreq_s == 2'd2) ? 23'd2863633 :   // 15 Hz
 	                                           23'd1431817;    // 30 Hz
+	// the pulse train restarts on each press, so the first shot is immediate
+	wire af_held = k1_s[4] | k2_s[4];
 	always @(posedge clk_sys) begin
-		affreq_s <= affreq_74;       // quasi-static menu values
-		afen_s   <= afen_74;
-		if (affreq_s == 2'd0) begin
+		affreq_s <= affreq_74;       // quasi-static menu value
+		if (affreq_s == 2'd0 || !af_held) begin
 			af_cnt <= 23'd0;
 			af_off <= 1'b0;
 		end else if (af_cnt >= af_half - 23'd1) begin
@@ -395,14 +389,20 @@ module pk_io_psk #(
 		end else
 			af_cnt <= af_cnt + 23'd1;
 	end
-	// APF bits [9:4] = R, L, Y, X, B, A
-	wire [31:0] af_mask = af_off ? {22'd0, afen_s, 4'd0} : 32'd0;
+
+	function automatic [31:0] autofire(input [31:0] pad, input en, input off);
+		autofire = pad;
+		if (en) begin
+			autofire[4] = pad[4] | (pad[6] & ~off);   // Button 1 / Shot
+			autofire[6] = 1'b0;
+		end
+	endfunction
 
 	always @(posedge clk_sys) begin
 		k1_s <= cont1_key;           // slow buttons: one register is enough
 		k2_s <= cont2_key;
-		joystick_0 <= map_pad(k1_s & ~af_mask, srv_sync[1], eff_tate);
-		joystick_1 <= map_pad(k2_s & ~af_mask, 1'b0, 2'd0);
+		joystick_0 <= autofire(map_pad(k1_s, srv_sync[1], eff_tate), affreq_s != 2'd0, af_off);
+		joystick_1 <= autofire(map_pad(k2_s, 1'b0, 2'd0), affreq_s != 2'd0, af_off);
 	end
 
 endmodule
