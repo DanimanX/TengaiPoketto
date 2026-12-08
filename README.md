@@ -6,7 +6,9 @@
 
 Based on the [`Psikyo 68k openFPGA core by DanimanX`](https://github.com/DanimanX/TengaiPoketto), which is a port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
 
-This fork aims to bring to this core quality of life modifications : clean inputs (control menu doesn't bug anymore), autofire for Button A (with adjustable frequency in the core menu), and a new core banner which is based on the cool one on his github.
+This fork aims to bring to this core quality of life improvements, especially for shmups : clean inputs (control menu doesn't bug anymore), autofire for Button A (with adjustable frequency in the core menu), and a new core banner which is based on the cool one on his github.
+
+Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
 
 > **Status: v1.0.1 — Tengai and Strikers 1945 verified on the Analogue Pocket, with TATE mode support for vertical games.** The build meets timing at 85.909 MHz in every corner and the Verilator suite (`sim/run_tests.sh`) passes.
 >
