@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile with Quartus
         run: |
-          docker run --rm -v "$PWD":/build -w /build/src/fpga raetro/quartus:23.1 \
+          docker run --rm -v "$PWD":/build -w /build/src/fpga raetro/quartus:21.1 \
             quartus_sh --flow compile pocket_tengai.qpf
       - name: Package
         run: sudo python3 tools/package_pocket.py
