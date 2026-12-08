@@ -1,10 +1,12 @@
-# TengaiPoketto with QOL modifications (autofire, clean inputs and new core banner)
+# TengaiPoketto QOL Mod
 
 <p align="center">
   <img src="banner.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
 </p>
 
-An openFPGA port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer).
+Based on the [`Psikyo 68k openFPGA core by DanimanX`](https://github.com/DanimanX/TengaiPoketto), which is a port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
+
+This fork aims to bring to this core quality of life modifications : clean inputs (control menu doesn't bug anymore), autofire for Button A (with adjustable frequency in the core menu), and a new core banner which is based on the cool one on his github.
 
 > **Status: v1.0.1 — Tengai and Strikers 1945 verified on the Analogue Pocket, with TATE mode support for vertical games.** The build meets timing at 85.909 MHz in every corner and the Verilator suite (`sim/run_tests.sh`) passes.
 >
