@@ -13,12 +13,12 @@ This fork aims to bring to this core quality of life improvements, especially fo
 - autofire for Button A, with adjustable frequency via the core menu
 - new core banner based on the original cool one (there seemed to be a problem with alpha on the original one)
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
+- re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
+- adapted inputs for Battle K-Road
 
 ## To do
 
-- re-organise Assets folder with _alternatives\ folder (for a clearer vision)
-- adapt inputs for Battle K-Road
-- change default controls (B = autofire / L trigger = bomb / R trigger = shot)
+- change default controls for shmups (B = autofire / L trigger = bomb / R trigger = shot)
 - change icon and improve core description
 - implement new useful DIP switches
 
