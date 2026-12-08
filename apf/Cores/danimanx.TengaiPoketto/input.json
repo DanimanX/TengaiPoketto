@@ -7,17 +7,17 @@
                 "mappings": [
                     {
                         "id": 4,
-                        "name": "Button 1 / Shot",
+                        "name": "Shot",
                         "key": "pad_btn_y"
                     },
                     {
                         "id": 5,
-                        "name": "Button 2 / Bomb",
+                        "name": "Bomb",
                         "key": "pad_btn_b"
                     },
                     {
                         "id": 6,
-                        "name": "Button 3 / Autofire",
+                        "name": "Autofire",
                         "key": "pad_btn_a"
                     },
                     {
