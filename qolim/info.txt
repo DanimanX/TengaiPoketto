@@ -1,8 +1,4 @@
-TengaiPoketto Quality of Life
-Improvements Mod
-Mod: Picotini and Claude Code
+TengaiPoketto Quality of Life Improvements Mod
+Author : Picotini with Claude.ai
 
-Based on TengaiPoketto
-by DanimanX, ported from
-Arcade-Psikyo_MiSTer by
-Paul Priest. GPL-3.0
+Based on TengaiPoketto by DanimanX, ported from Arcade-Psikyo_MiSTer by Paul Priest. GPL-3.0
