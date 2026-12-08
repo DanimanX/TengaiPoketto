@@ -1,4 +1,4 @@
-# TengaiPoketto - Quality of Life Improvement Mod
+# TengaiPoketto - Quality of Life Improvements Mod
 
 <p align="center">
   <img src="docs\banner_bw.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
