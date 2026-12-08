@@ -43,7 +43,14 @@ def main():
 
     # Battle K-Road gets its own Controls menu, without the shmup labels.
     cfg = json.load(open(os.path.join(here, "qolim", "input.json")))
-    names = {i: f"Button {i - 3}" for i in range(4, 10)}
+    names = {
+        4: "Light Punch",   # Y
+        5: "Medium Punch",   # B
+        6: "Heavy Punch",   # A
+        7: "Light Kick",   # X
+        8: "Medium Kick",   # L
+        9: "Heavy Kick",   # R
+    }
     for m in cfg["input"]["controllers"][0]["mappings"]:
         m["name"] = names.get(m["id"], m["name"])
     # Found by name in any subfolder; the preset mirrors the game's folder.
