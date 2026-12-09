@@ -30,7 +30,7 @@ Coded with Claude.ai, I'm no dev at all ! Shout-out to DanimanX, Paul Priest, To
 
 ## Installing
 
-1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPoketto_Pocket_v1.0.1.zip` to the root of the SD card.
+1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPokettoQOLIM_Pocket_v1.0.1.zip` to the root of the SD card.
 2. Build the `.rom` files (below) and copy them to `Assets/psikyo/common/`.
 
 ## Building ROMs
