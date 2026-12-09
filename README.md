@@ -14,7 +14,7 @@ This fork aims to bring to this core quality of life improvements, especially fo
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
 - re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
 - changed icon (original) and improved core description
-- changed core image (thanks to [`agg23 Image Processor`](https://github.com/agg23/Analogue-Pocket-Image-Process) to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats)
+- changed core image to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats) (thanks to [`agg23 Image Processor`](https://github.com/agg23/Analogue-Pocket-Image-Process))
 - changed default controls names and input number for Gunbird, Samurai Aces, Strikers 1945 and Tengai (B = autofire / A = bomb / R trigger = shot)
 - changed default controls name for Battle K-Road (X = Light Punch / B = Medium Punch / A = Heavy Punch / Y = Light Kick / L = Medium Kick / R = Heavy Kick)
 
