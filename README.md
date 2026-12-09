@@ -13,7 +13,6 @@ This fork aims to bring to this core quality of life improvements, especially fo
 - autofire for Button A, with adjustable frequency via the core menu
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
 - re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
-- adapted inputs for Battle K-Road
 - changed icon (original) and improved core description
 - changed core image (thanks to [`agg23 process`](https://github.com/agg23/Analogue-Pocket-Image-Process) to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats)
 - changed default controls names and input number for Gunbird, Samurai Aces, Strikers 1945 and Tengai (B = autofire / A = bomb / R trigger = shot)
