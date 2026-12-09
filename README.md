@@ -4,22 +4,24 @@
   <img src="banner.png" alt="TengaiPoketto - Psikyo 68k openFPGA Core" width="700">
 </p>
 
-Based on the [`Psikyo 68k openFPGA core by DanimanX v1.0.1`](https://github.com/DanimanX/TengaiPoketto), which is a port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
+Based on the [`Psikyo 68k openFPGA core by DanimanX v1.0.1`](https://github.com/DanimanX/TengaiPoketto), port of the **Psikyo 68k arcade system** (1993–1996) for the **Analogue Pocket**, based on [`ppriest/Arcade-Psikyo_MiSTer`](https://github.com/ppriest/Arcade-Psikyo_MiSTer). 
 
 ## Description
 
 This fork aims to bring to this core quality of life improvements, especially for shmups :
 - clean inputs : control menu doesn't bug anymore
 - autofire for Button A, with adjustable frequency via the core menu
-- new core banner based on the original cool one (there seemed to be a problem with alpha on the original one)
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
 - re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
 - adapted inputs for Battle K-Road
-- changed icon and improved core description
+- changed icon (original) and improved core description
+- changed core image (thanks to [`agg23 process`](https://github.com/agg23/Analogue-Pocket-Image-Process) to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats)
+- changed default controls names and input number for Gunbird, Samurai Aces, Strikers 1945 and Tengai (B = autofire / A = bomb / R trigger = shot)
+- changed default controls name for Battle K-Road (X = Light Punch / B = Medium Punch / A = Heavy Punch / Y = Light Kick / L = Medium Kick / R = Heavy Kick)
 
 ## To do
 
-- change default controls for shmups (B = autofire / A = bomb / R trigger = shot)
+- implement a corrected aspect ratio option for vertical games
 - implement new useful DIP switches
 
 Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
