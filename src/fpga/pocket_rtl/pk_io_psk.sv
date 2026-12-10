@@ -378,8 +378,8 @@ module pk_io_psk #(
 	reg [1:0]  affreq_s = 2'd0;
 	reg [22:0] af_cnt = 23'd0;
 	reg        af_off = 1'b0;
-	wire [22:0] af_half = (affreq_s == 2'd1) ? 23'd4295450 :   // 10 Hz at 85.909 MHz
-	                      (affreq_s == 2'd2) ? 23'd2863633 :   // 15 Hz
+	wire [22:0] af_half = (affreq_s == 2'd1) ? 23'd2863633 :   // 15 Hz at 85.909 MHz
+	                      (affreq_s == 2'd2) ? 23'd2147727 :   // 20 Hz
 	                                           23'd1431817;    // 30 Hz
 	// the pulse train restarts on each press, so the first shot is immediate
 	wire af_held = k1_s[5] | k2_s[5];
