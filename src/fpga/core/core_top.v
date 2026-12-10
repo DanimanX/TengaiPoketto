@@ -265,6 +265,7 @@ wire dataslot_update;
 wire [15:0] dataslot_update_id;
 wire [31:0] dataslot_update_size;
 wire dataslot_allcomplete;
+wire os_inmenu;
 
 core_bridge_cmd icb (
     .clk                ( clk_74a ),
@@ -317,7 +318,7 @@ core_bridge_cmd icb (
     .savestate_load_ok      ( 1'b0 ),
     .savestate_load_err     ( 1'b0 ),
 
-    .osnotify_inmenu        ( ),
+    .osnotify_inmenu        ( os_inmenu ),
 
     .target_dataslot_read       ( 1'b0 ),
     .target_dataslot_write      ( 1'b0 ),
@@ -348,6 +349,7 @@ psikyo_pocket_top u_top (
     .bridge_wr_data         ( bridge_wr_data ),
     .cont1_key              ( cont1_key ),
     .cont2_key              ( cont2_key ),
+    .os_inmenu              ( os_inmenu ),
     .apf_dataslot_complete  ( dataslot_allcomplete ),
     .video_rgb          ( video_rgb ),
     .video_rgb_clock    ( video_rgb_clock ),
