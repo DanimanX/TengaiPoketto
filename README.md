@@ -10,7 +10,7 @@ Based on the [`Psikyo 68k openFPGA core by DanimanX v1.0.1`](https://github.com/
 
 This fork aims to bring to this core quality of life improvements, especially for shmups :
 - clean inputs : control menu doesn't bug anymore
-- autofire for Button A, with adjustable frequency via the core menu (Off / 10Hz / 15Hz / 30Hz)
+- autofire for Button A, with adjustable frequency via the core menu (Off / 15Hz / 20Hz / 30Hz)
 - changed plateform's category to "Arcade Multi" since the core launches multiple games
 - re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
 - changed icon (original) and improved core description
