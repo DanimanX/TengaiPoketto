@@ -2,7 +2,7 @@
     "interact": {
         "magic": "APF_VER_1",
         "variables": [
-            {"name": "Autofire Frequency", "id": 20, "type": "list", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000030", "options": [{"name": "Off", "value": 0}, {"name": "10Hz", "value": 1}, {"name": "15Hz", "value": 2}, {"name": "30Hz", "value": 3}], "defaultval": 0},
+            {"name": "Autofire Frequency", "id": 20, "type": "list", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000030", "options": [{"name": "Off", "value": 0}, {"name": "15Hz", "value": 1}, {"name": "20Hz", "value": 2}, {"name": "30Hz", "value": 3}], "defaultval": 0},
             {"name": "TATE Pixel Aspect", "id": 21, "type": "list", "enabled": true, "persist": true, "writeonly": true, "address": "0xF0000034", "options": [{"name": "4:3 (original)", "value": 0}, {"name": "6:5 (larger)", "value": 1}, {"name": "8:7 (larger+)", "value": 2}], "defaultval": 0},
             {
                 "name": "Reset Core",
