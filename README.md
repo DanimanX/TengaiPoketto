@@ -24,10 +24,6 @@ This fork aims to bring to this core quality of life improvements, especially fo
 - pause game when entering menu
 - implement new useful DIP switches
 
-Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
-
-Coded with Claude.ai Sonnet 5.5. Shout-out to DanimanX, Paul Priest, Tobias Gubener, Daniel Wallner, Jose Tejada and Sorgelig for their awesome work !
-
 ## Installing
 
 1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPoketto_QOLIM_Pocket_v1.0.1.zip` to the root of the SD card.
@@ -40,6 +36,10 @@ python3 tools/build_rom.py --all upstream/Arcade-Psikyo_MiSTer/releases /path/to
 ```
 
 ## License & Credits
+
+Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
+
+Coded with Claude.ai Sonnet 5.5. Shout-out to DanimanX, Paul Priest, Tobias Gubener, Daniel Wallner, Jose Tejada and Sorgelig for their awesome work !
 
 - Original port developed by **DanimanX**.
 - Original Psikyo MiSTer core by **Paul Priest** ([Arcade-Psikyo_MiSTer](https://github.com/ppriest/Arcade-Psikyo_MiSTer)), vendored under `upstream/`.
