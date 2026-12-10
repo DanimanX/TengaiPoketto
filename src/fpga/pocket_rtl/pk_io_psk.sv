@@ -41,6 +41,7 @@ module pk_io_psk #(
 	output reg         core_reset_btn = 1'b0,
 	output reg  [1:0]  audio_vol = 2'd1,
 	output reg  [1:0]  tate_mode = 2'd0,       // 0 = Normal, 1 = TATE CW (rot 180), 2 = TATE CCW (rot 0)
+	output reg  [1:0]  pix_aspect = 2'd0,      // Pixel Aspect (Normal mode only): 0 = 4:3, 1 = 6:5, 2 = 8:7
 	output reg  [1:0]  sdram_cap_sel = 2'd0,   // SDRAM read capture point
 	output reg         dbg_overlay = 1'b0,     // debug tracer overlay (menu)
 	output reg  [1:0]  dbg_src = 2'd0,         // tracer mode: [0] ring, [1] freeze on trigger
@@ -82,6 +83,7 @@ module pk_io_psk #(
 	reg       rearm_74     = 1'b0;
 	reg       apf_reset_n_d = 1'b0;
 	reg [1:0] affreq_74    = 2'd0;   // 0 = off, 1 = 10 Hz, 2 = 15 Hz, 3 = 30 Hz
+	reg [1:0] pixasp_74    = 2'd0;   // 0 = 4:3 (original), 1 = 6:5, 2 = 8:7
 
 	// list values arrive in either byte order (bridge_endian_little)
 	wire [7:0] wv = bridge_wr_data[7:0] | bridge_wr_data[31:24];
@@ -103,6 +105,7 @@ module pk_io_psk #(
 				INTERACT_BASE + 32'h24: dbgsrc_74  <= wv[1:0];
 				INTERACT_BASE + 32'h28: if (wv[0]) rearm_74 <= ~rearm_74;
 				INTERACT_BASE + 32'h30: affreq_74  <= wv[1:0];
+				INTERACT_BASE + 32'h34: pixasp_74  <= wv[1:0];
 				default: ;
 			endcase
 		end
@@ -121,6 +124,7 @@ module pk_io_psk #(
 		demo_s   <= demo_74;
 		audio_vol <= vol_74;
 		tate_mode <= tate_74;
+		pix_aspect <= pixasp_74;
 		sdram_cap_sel <= sdcap_74;
 		dbg_overlay <= dbgovl_74;   // quasi-static; the tracer only needs a level change
 		dbg_src     <= dbgsrc_74;
