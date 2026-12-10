@@ -9,19 +9,27 @@ Based on the [`Psikyo 68k openFPGA core by DanimanX v1.0.1`](https://github.com/
 ## Description
 
 This fork aims to bring to this core quality of life improvements, especially for shmups :
-- clean inputs : control menu doesn't bug anymore
+
+Controls :
+- clean inputs : control menu does not bug anymore (8 inputs max as defined in [`Analogue Keycode List`](https://www.analogue.co/developer/docs/openfpga/core-definition-files/input-json)
 - autofire for Button A, with adjustable frequency via the core menu (Off / 15Hz / 20Hz / 30Hz)
-- changed plateform's category to "Arcade Multi" since the core launches multiple games
-- re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
-- changed icon (original) and improved core description
-- changed core image to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats) (thanks to [`agg23 Image Processor`](https://github.com/agg23/Analogue-Pocket-Image-Process))
 - changed default controls names and input number for Gunbird, Samurai Aces, Strikers 1945 and Tengai (B = autofire / A = bomb / R trigger = shot)
 - changed default controls name for Battle K-Road (X = Light Punch / B = Medium Punch / A = Heavy Punch / Y = Light Kick / L = Medium Kick / R = Heavy Kick)
-- added a TATE Pixel Aspect menu entry for vertical games in TATE Off mode: 4:3 (original), 6:5 (larger), 8:7 (larger+) for a corrected aspect ratio in rotated games
+
+Folders :
+- changed plateform's category to "Arcade Multi" since the core launches multiple games
+- re-organised Assets folder with _alternatives\ folder for extra .json (for a clearer vision)
+
+Appearance :
+- changed icon (original) and improved core description
+- changed core image to conform it with [`APF standards`](https://www.analogue.co/developer/docs/openfpga/packaging-a-core#graphical-asset-formats) (thanks to [`agg23 Image Processor`](https://github.com/agg23/Analogue-Pocket-Image-Process))
+
+Display :
+- added a TATE Pixel Aspect menu entry for vertical games in TATE Off mode: 4:3 (original), 6:5 (larger), 8:7 (larger+) for a larger aspect ratio in rotated games
+- pause game when entering menu
 
 ## To do
 
-- pause game when entering menu
 - implement new useful DIP switches
 
 ## Installing
