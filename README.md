@@ -34,8 +34,6 @@ This fork aims to bring to this core quality of life improvements, especially wh
 
 ## Installing
 
-Based on DanimanX work, the core stands purposely next to it without replacing it. In your Psikyo 68k core menu, just choose "Change Core" to test it. The vast majority of the files are reused from DanimanX's core to avoid your SD-card file inflation.
-
 1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPoketto_QOLIM_Pocket_v1.0.1.zip` to the root of the SD card.
 2. Build the `.rom` files (below) and copy them to `Assets/psikyo/common/`.
 
