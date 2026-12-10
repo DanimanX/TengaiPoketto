@@ -19,6 +19,7 @@ module psikyo_pocket_top (
 	input  wire [31:0] cont1_key,
 	input  wire [31:0] cont2_key,
 	input  wire        apf_dataslot_complete,
+	input  wire        os_inmenu,
 
 	output wire [23:0] video_rgb,
 	output wire        video_rgb_clock,
@@ -174,12 +175,18 @@ module psikyo_pocket_top (
 	};
 
 	// Pause toggles on joystick bit 13 (R2 or Start+Select)
-	reg pause = 1'b0, pause_btn_d = 1'b0;
+	reg user_pause = 1'b0, pause_btn_d = 1'b0;
 	always @(posedge clk_sys) begin
 		pause_btn_d <= joystick_0[13];
-		if (reset) pause <= 1'b0;
-		else if (joystick_0[13] & ~pause_btn_d) pause <= ~pause;
+		if (reset) user_pause <= 1'b0;
+		else if (joystick_0[13] & ~pause_btn_d) user_pause <= ~user_pause;
 	end
+
+	// Pause automatique quand le menu Analogue est ouvert
+	// (os_inmenu vient du domaine clk_74a : synchro 2 flip-flops)
+	reg [1:0] os_inmenu_sync = 2'b00;
+	always @(posedge clk_sys) os_inmenu_sync <= {os_inmenu_sync[0], os_inmenu};
+	wire pause = user_pause | os_inmenu_sync[1];
 
 	// ---------------------------------------------------------------------
 	// 4. Core
