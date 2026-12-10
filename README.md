@@ -29,7 +29,7 @@ Coded with Claude.ai Sonnet 5.5. Shout-out to DanimanX, Paul Priest, Tobias Gube
 
 ## Installing
 
-1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPokettoQOLIM_Pocket_v1.0.1.zip` to the root of the SD card.
+1. Build the package with `python3 tools/package_pocket.py`, then extract `release/TengaiPoketto_QOLIM_Pocket_v1.0.1.zip` to the root of the SD card.
 2. Build the `.rom` files (below) and copy them to `Assets/psikyo/common/`.
 
 ## Building ROMs
